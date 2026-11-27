@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сергей Сливко — Разработка ИИ-ботов и сайтов для бизнеса</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --border: #1f293d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; }
+    .logo span { color: var(--accent); }
+    .badge {
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .hero { padding: 64px 0 48px; }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.15;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+    .hero p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 32px;
+    }
+    .btn-group { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); }
+
+    section { margin-top: 64px; }
+    h2 { font-size: 26px; margin-bottom: 8px; }
+    .section-sub { color: var(--muted); margin-bottom: 28px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 { font-size: 18px; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--success);
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    .calc-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .base-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .base-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 16px;
+      border-radius: 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .base-btn.active {
+      border-color: var(--accent);
+      background: rgba(59, 130, 246, 0.1);
+    }
+    .base-btn strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .base-btn span { font-size: 13px; color: var(--muted); }
+
+    .addons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .addon-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .addon-label input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+    .calc-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .total-price { font-size: 32px; font-weight: 800; color: #fff; }
+    .total-days { color: var(--muted); font-size: 14px; }
+
+    .form-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      max-width: 600px;
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    #form-status { margin-top: 14px; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="logo">Сергей <span>Сливко</span></div>
+      <div class="badge">⚡ Разработка ИИ-решений под ключ</div>
+    </header>
+
+    <div class="hero">
+      <h1>Внедряю ИИ-ботов и сайты, которые экономят время бизнеса</h1>
+      <p>
+        Создаю умных Telegram-ботов с голосовым управлением, продающие сайты и системы автоматизации заявок. От задачи до рабочего продукта за 1–3 дня.
+      </p>
+      <div class="btn-group">
+        <a href="https://t.me" target="_blank" class="btn btn-primary">
+          🎙 Потестировать ИИ-бота в Telegram
+        </a>
+        <a href="#calculator" class="btn btn-outline">Рассчитать стоимость</a>
+      </div>
+    </div>
+
+    <section>
+      <h2>🛠 Реализованные решения</h2>
+      <p class="section-sub">Примеры систем, которые уже работают и приносят пользу</p>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <h3>🎙 Голосовой ИИ-трекер задач</h3>
+            <p>Распознаёт голосовые сообщения и живую речь, сам ставит напоминания в базу SQLite и позволяет переносить задачи в один клик.</p>
+          </div>
+          <div class="card-meta">
+            <span><i class="status-dot"></i>Живой проект</span>
+            <span>Срок: 1–2 дня</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>🌐 Лендинг + Автосбор заявок</h3>
+            <p>Быстрый адаптивный сайт с интерактивным калькулятором бюджета и мгновенной отправкой лидов без сбоев.</p>
+          </div>
+          <div class="card-meta">
+            <span><i class="status-dot"></i>Работает здесь</span>
+            <span>Срок: 1–2 дня</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>🧠 ИИ-консультант по базе знаний</h3>
+            <p>Бот на базе современных языковых моделей, обученный отвечать клиентам по прайсу и регламентам компании 24/7.</p>
+          </div>
+          <div class="card-meta">
+            <span><i class="status-dot"></i>Под заказ</span>
+            <span>Срок: 2–3 дня</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator">
+      <h2>🧮 Рассчитайте стоимость и сроки проекта</h2>
+      <p class="section-sub">Выберите основу и нужные модули — смета обновится автоматически</p>
+
+      <div class="calc-box">
+        <div class="base-options" id="base-options">
+          <button type="button" class="base-btn active" data-name="Telegram-бот" data-price="3000" data-days="1">
+            <strong>🤖 Telegram-бот</strong>
+            <span>от 3 000 ₽ • ~1 день</span>
+          </button>
+          <button type="button" class="base-btn" data-name="Продающий сайт" data-price="4000" data-days="2">
+            <strong>🌐 Продающий сайт</strong>
+            <span>от 4 000 ₽ • ~2 дня</span>
+          </button>
+          <button type="button" class="base-btn" data-name="Связка Сайт + Бот" data-price="6000" data-days="3">
+            <strong>⚡ Связка Сайт + Бот</strong>
+            <span>от 6 000 ₽ • ~3 дня</span>
+          </button>
+        </div>
+
+        <div class="addons">
+          <label class="addon-label">
+            <input type="checkbox" class="addon" data-name="ИИ-мозги (LLM)" data-price="2000" data-days="0.5" />
+            <span>🧠 ИИ-мозги (+2 000 ₽)</span>
+          </label>
+          <label class="addon-label">
+            <input type="checkbox" class="addon" data-name="Голосовой ввод" data-price="1500" data-days="0.5" />
+            <span>🎙 Голосовой ввод (+1 500 ₽)</span>
+          </label>
+          <label class="addon-label">
+            <input type="checkbox" class="addon" data-name="База данных" data-price="1500" data-days="0.5" />
+            <span>🗄 База данных (+1 500 ₽)</span>
+          </label>
+          <label class="addon-label">
+            <input type="checkbox" class="addon" data-name="Деплой 24/7" data-price="1000" data-days="0.5" />
+            <span>☁ Деплой 24/7 (+1 000 ₽)</span>
+          </label>
+        </div>
+
+        <div class="calc-footer">
+          <div>
+            <div class="total-price" id="total-price">3 000 ₽</div>
+            <div class="total-days" id="total-days">Примерный срок: ~1 дн.</div>
+          </div>
+          <button type="button" class="btn btn-primary" id="transfer-btn">
+            Перенести расчёт в заявку ↓
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="order-form">
+      <h2>📩 Обсудить проект</h2>
+      <p class="section-sub">Оставьте контакты — я изучу задачу и свяжусь с вами в ближайшее время</p>
+
+      <div class="form-box">
+        <form id="lead-form">
+          <!-- ВСТАВЬ СЮДА СВОЙ КЛЮЧ С САЙТА WEB3FORMS -->
+          <input type="hidden" name="access_key" value=15dfe999-025a-4161-97f4-5bceb0cd212b />
+          <input type="hidden" name="subject" value="Новая заявка с сайта Сергея Сливко!" />
+
+          <div class="form-group">
+            <label>Как к вам обращаться?</label>
+            <input type="text" name="name" required placeholder="Например: Дмитрий, руководитель отдела" />
+          </div>
+
+          <div class="form-group">
+            <label>Ваш Telegram или телефон</label>
+            <input type="text" name="contact" required placeholder="@username или +7 (999) 000-00-00" />
+          </div>
+
+          <div class="form-group">
+            <label>Какую задачу нужно решить?</label>
+            <textarea name="message" id="task-input" rows="4" required placeholder="Опишите идею или перенесите расчёт из калькулятора выше"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+            Отправить заявку
+          </button>
+          <div id="form-status"></div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let baseName = "Telegram-бот";
+    let basePrice = 3000;
+    let baseDays = 1;
+
+    const baseButtons = document.querySelectorAll(".base-btn");
+    const addonCheckboxes = document.querySelectorAll(".addon");
+    const totalPriceEl = document.getElementById("total-price");
+    const totalDaysEl = document.getElementById("total-days");
+
+    function updateCalc() {
+      let price = basePrice;
+      let days = baseDays;
+      addonCheckboxes.forEach(cb => {
+        if (cb.checked) {
+          price += Number(cb.dataset.price);
+          days += Number(cb.dataset.days);
+        }
+      });
+      totalPriceEl.textContent = price.toLocaleString("ru-RU") + " ₽";
+      totalDaysEl.textContent = `Примерный срок: ~${Math.ceil(days)} дн.`;
+    }
+
+    baseButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        baseButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        baseName = btn.dataset.name;
+        basePrice = Number(btn.dataset.price);
+        baseDays = Number(btn.dataset.days);
+        updateCalc();
+      });
+    });
+
+    addonCheckboxes.forEach(cb => cb.addEventListener("change", updateCalc));
+
+    document.getElementById("transfer-btn").addEventListener("click", () => {
+      const selectedAddons = Array.from(addonCheckboxes)
+        .filter(cb => cb.checked)
+        .map(cb => cb.dataset.name);
+      const addonsText = selectedAddons.length ? ` + опции: ${selectedAddons.join(", ")}` : "";
+      const summary = `Интересует: ${baseName}${addonsText}.\nОриентир по калькулятору: ${totalPriceEl.textContent} (${totalDaysEl.textContent}).\n\nДетали задачи: `;
+      const taskInput = document.getElementById("task-input");
+      taskInput.value = summary;
+      taskInput.scrollIntoView({ behavior: "smooth", block: "center" });
+      taskInput.focus();
+    });
+
+    const form = document.getElementById("lead-form");
+    const statusEl = document.getElementById("form-status");
+    const endpoint = "https://tg-leads.slid99927.workers.dev";
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusEl.style.color = "#94a3b8";
+      statusEl.textContent = "⏳ Отправляю заявку...";
+
+      const formData = new FormData(form);
+      const object = Object.fromEntries(formData);
+      const json = JSON.stringify(object);
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: json
+        });
+        const data = await res.json();
+        if (data.success) {
+          statusEl.style.color = "#10b981";
+          statusEl.textContent = "✅ Заявка успешно отправлена! Скоро свяжусь с вами.";
+          form.reset();
+        } else {
+          statusEl.style.color = "#ef4444";
+          statusEl.textContent = "⚠️ Ошибка: " + (data.message || "Проверьте ключ Web3Forms");
+        }
+      } catch (err) {
+        statusEl.style.color = "#ef4444";
+        statusEl.textContent = "⚠️ Ошибка сети (" + err.message + "). Залейте сайт на Netlify!";
+      }
+    });
+  </script>
+</body>
+</html>
